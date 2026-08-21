@@ -1,0 +1,16 @@
+.appShell {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+.appShell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 83% 4%, rgba(88, 166, 255, 0.06), transparent 26rem),
+    radial-gradient(circle at 14% 28%, rgba(139, 92, 246, 0.04), transparent 24rem);
+}

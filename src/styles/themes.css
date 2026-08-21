@@ -1,0 +1,1109 @@
+/* ==========================================================================
+   Система тем. Слой подключается ПОСЛЕ App.css и переопределяет цвета
+   через CSS-переменные, поэтому базовый layout не меняется.
+   ========================================================================== */
+
+html[data-theme="light"] {
+  --tf-bg: #f6f8fa;
+  --tf-panel: #ffffff;
+  --tf-panel-2: #f6f8fa;
+  --tf-panel-3: #eef1f5;
+  --tf-line: #d0d7de;
+  --tf-line-soft: #e4e8ed;
+  --tf-text: #1f2328;
+  --tf-text-strong: #10151b;
+  --tf-muted: #57606a;
+  --tf-muted-2: #7d8792;
+  --tf-accent: #0969da;
+  --tf-accent-soft: rgba(9, 105, 218, 0.1);
+  --tf-purple: #8250df;
+  --tf-green: #1a7f37;
+  --tf-amber: #9a6700;
+  --tf-red: #cf222e;
+  --tf-primary-bg: #1f2328;
+  --tf-primary-text: #ffffff;
+  --tf-tab-bg: #eff2f5;
+  --tf-slate: #c9d1d9;
+  --tf-shadow: rgba(31, 35, 40, 0.08);
+}
+
+html[data-theme="warm"] {
+  --tf-bg: #f7f2ea;
+  --tf-panel: #fffdf9;
+  --tf-panel-2: #f5efe6;
+  --tf-panel-3: #efe7da;
+  --tf-line: #e0d5c4;
+  --tf-line-soft: #ece2d4;
+  --tf-text: #2b241d;
+  --tf-text-strong: #1c1712;
+  --tf-muted: #7a6e5f;
+  --tf-muted-2: #9a8d7c;
+  --tf-accent: #b45309;
+  --tf-accent-soft: rgba(180, 83, 9, 0.1);
+  --tf-purple: #7c3aed;
+  --tf-green: #15803d;
+  --tf-amber: #b45309;
+  --tf-red: #b91c1c;
+  --tf-primary-bg: #2b241d;
+  --tf-primary-text: #fffdf9;
+  --tf-tab-bg: #f0e9dd;
+  --tf-slate: #d6c8b4;
+  --tf-shadow: rgba(60, 45, 25, 0.1);
+}
+
+html[data-theme="arctic"] {
+  --tf-bg: #eef5f9;
+  --tf-panel: #ffffff;
+  --tf-panel-2: #f0f7fb;
+  --tf-panel-3: #e2edf4;
+  --tf-line: #cfe0ea;
+  --tf-line-soft: #e0ecf3;
+  --tf-text: #12232e;
+  --tf-text-strong: #0b1a23;
+  --tf-muted: #5b7c8d;
+  --tf-muted-2: #84a1b1;
+  --tf-accent: #0e7490;
+  --tf-accent-soft: rgba(14, 116, 144, 0.1);
+  --tf-purple: #7e57c2;
+  --tf-green: #0f766e;
+  --tf-amber: #a16207;
+  --tf-red: #c2410c;
+  --tf-primary-bg: #12232e;
+  --tf-primary-text: #ffffff;
+  --tf-tab-bg: #e6f1f7;
+  --tf-slate: #bcd3de;
+  --tf-shadow: rgba(18, 35, 46, 0.09);
+}
+
+html[data-theme="midnight"] {
+  --tf-bg: #0d1117;
+  --tf-panel: #161b22;
+  --tf-panel-2: #11161e;
+  --tf-panel-3: #1b2330;
+  --tf-line: #232c38;
+  --tf-line-soft: #1e2632;
+  --tf-text: #eef2f7;
+  --tf-text-strong: #ffffff;
+  --tf-muted: #8d99aa;
+  --tf-muted-2: #6b7a90;
+  --tf-accent: #58a6ff;
+  --tf-accent-soft: rgba(88, 166, 255, 0.12);
+  --tf-purple: #8b5cf6;
+  --tf-green: #3fb950;
+  --tf-amber: #d29922;
+  --tf-red: #f87171;
+  --tf-primary-bg: #e6effb;
+  --tf-primary-text: #0d1420;
+  --tf-tab-bg: rgba(16, 22, 30, 0.62);
+  --tf-slate: #334155;
+  --tf-shadow: rgba(0, 0, 0, 0.35);
+}
+
+html[data-theme="graphite"] {
+  --tf-bg: #14161a;
+  --tf-panel: #1c1f24;
+  --tf-panel-2: #181b20;
+  --tf-panel-3: #22262c;
+  --tf-line: #2c3138;
+  --tf-line-soft: #262b32;
+  --tf-text: #e8eaed;
+  --tf-text-strong: #ffffff;
+  --tf-muted: #9aa0a6;
+  --tf-muted-2: #767d85;
+  --tf-accent: #8ab4f8;
+  --tf-accent-soft: rgba(138, 180, 248, 0.12);
+  --tf-purple: #c58af9;
+  --tf-green: #81c995;
+  --tf-amber: #fdd663;
+  --tf-red: #f28b82;
+  --tf-primary-bg: #d7e3f4;
+  --tf-primary-text: #14161a;
+  --tf-tab-bg: rgba(34, 38, 44, 0.7);
+  --tf-slate: #3a4048;
+  --tf-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Базовые поверхности ---------- */
+
+html[data-theme] {
+  background: var(--tf-bg);
+}
+
+html[data-theme] body {
+  background: var(--tf-bg);
+  color: var(--tf-text);
+}
+
+html[data-theme] .app-shell-glow::before {
+  opacity: 0.5;
+}
+
+html[data-theme] .topbar {
+  background: var(--tf-panel) !important;
+  border-bottom-color: var(--tf-line) !important;
+}
+
+html[data-theme] .section-panel,
+html[data-theme] .side-panel,
+html[data-theme] .modal-panel,
+html[data-theme] .toast {
+  background: var(--tf-panel) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .week-navigator,
+html[data-theme] .week-pulse,
+html[data-theme] .chart-block {
+  background: var(--tf-panel) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .topbar-nav {
+  background: var(--tf-tab-bg) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .chart-block:nth-child(2) {
+  border-left-color: var(--tf-line) !important;
+}
+
+html[data-theme] .charts-grid {
+  background: var(--tf-line) !important;
+}
+
+html[data-theme] .revenue-settings,
+html[data-theme] .videos-form {
+  background: var(--tf-panel-2) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .planner-footnote,
+html[data-theme] .modal-heading,
+html[data-theme] .add-assignment-form,
+html[data-theme] .member-add-form,
+html[data-theme] .member-management-row,
+html[data-theme] .videos-summary > div,
+html[data-theme] .videos-summary > div:first-child {
+  border-color: var(--tf-line) !important;
+}
+
+/* ---------- Таблицы ---------- */
+
+html[data-theme] .planner-table th,
+html[data-theme] .planner-table td {
+  border-top-color: var(--tf-line-soft) !important;
+}
+
+html[data-theme] .planner-table thead th {
+  background: var(--tf-panel-2) !important;
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .planner-table thead th small {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .planner-table tbody tr:nth-child(even) {
+  background: var(--tf-panel-2) !important;
+}
+
+html[data-theme] .planner-table tbody tr:hover {
+  background: var(--tf-panel-3) !important;
+}
+
+html[data-theme] .planner-table .channel-name-cell,
+html[data-theme] .planner-table tfoot th {
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .planner-table tfoot th,
+html[data-theme] .planner-table tfoot td {
+  background: var(--tf-panel-2) !important;
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .row-total-cell strong,
+html[data-theme] .planner-table tfoot td strong {
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .row-total-cell span,
+html[data-theme] .planner-table tfoot td span {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .row-progress {
+  background: var(--tf-line) !important;
+}
+
+html[data-theme] .row-progress span {
+  background: var(--tf-green) !important;
+}
+
+html[data-theme] .planner-table .total-column,
+html[data-theme] .planner-table tfoot .grand-total strong,
+html[data-theme] .planner-total strong {
+  color: var(--tf-amber) !important;
+}
+
+html[data-theme] .planner-table tfoot td.low-total {
+  background: rgba(127, 127, 127, 0.08) !important;
+  background-color: color-mix(in srgb, var(--tf-amber) 12%, transparent) !important;
+}
+
+html[data-theme] .planner-table tfoot td.low-total strong {
+  color: var(--tf-amber) !important;
+}
+
+html[data-theme] .planner-table tfoot .grand-total {
+  border-left-color: var(--tf-line) !important;
+}
+
+html[data-theme] .revenue-table th,
+html[data-theme] .revenue-table td {
+  border-bottom-color: var(--tf-line-soft) !important;
+}
+
+html[data-theme] .revenue-table th {
+  background: var(--tf-panel-2) !important;
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .revenue-table tbody tr:hover {
+  background: var(--tf-panel-2) !important;
+}
+
+html[data-theme] .revenue-table td {
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .revenue-table tfoot td {
+  background: var(--tf-panel-3) !important;
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .revenue-table tfoot td:first-child {
+  color: var(--tf-amber) !important;
+}
+
+/* ---------- Ячейки плана ---------- */
+
+html[data-theme] .plan-cell-empty {
+  background: var(--tf-panel-2) !important;
+  color: var(--tf-muted-2) !important;
+  border-color: transparent !important;
+}
+
+html[data-theme] .plan-cell:hover {
+  border-color: var(--tf-accent) !important;
+  background: var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .plan-cell-empty:hover {
+  color: var(--tf-accent) !important;
+}
+
+html[data-theme] .assignment-badge {
+  background: var(--tf-panel-2) !important;
+  border-color: var(--tf-line) !important;
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .cell-total {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .cell-total-done {
+  color: var(--tf-green) !important;
+}
+
+html[data-theme] .plan-cell-done {
+  border-color: var(--tf-green) !important;
+  background: color-mix(in srgb, var(--tf-green) 8%, transparent) !important;
+}
+
+/* ---------- Элементы управления ---------- */
+
+html[data-theme] .channel-item,
+html[data-theme] .setting-input-wrap,
+html[data-theme] .views-input,
+html[data-theme] .quantity-control-add,
+html[data-theme] .add-assignment-fields select,
+html[data-theme] .video-field input,
+html[data-theme] .video-field select,
+html[data-theme] .channel-add-form input,
+html[data-theme] .member-add-form input,
+html[data-theme] .modal-assignment,
+html[data-theme] .stage-control,
+html[data-theme] .topbar-nav,
+html[data-theme] .channel-chip {
+  background: var(--tf-panel-2) !important;
+  border-color: var(--tf-line) !important;
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .channel-item input,
+html[data-theme] .channel-add-form input,
+html[data-theme] .member-add-form input,
+html[data-theme] .add-assignment-fields select,
+html[data-theme] .setting-input-wrap input,
+html[data-theme] .views-input,
+html[data-theme] .video-field input,
+html[data-theme] .video-field select {
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .video-field input::placeholder,
+html[data-theme] .channel-add-form input::placeholder,
+html[data-theme] .member-add-form input::placeholder {
+  color: var(--tf-muted-2) !important;
+}
+
+html[data-theme] .add-assignment-fields select option {
+  color: var(--tf-text) !important;
+  background: var(--tf-panel) !important;
+}
+
+html[data-theme] .quantity-control input {
+  background: var(--tf-panel-3) !important;
+  border-color: var(--tf-line) !important;
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .pulse-bar-track,
+html[data-theme] .stage-stack {
+  background: var(--tf-panel-3) !important;
+}
+
+html[data-theme] .empty-state-icon,
+html[data-theme] .loading-mark {
+  background: var(--tf-panel-3) !important;
+}
+
+html[data-theme] .team-button b,
+html[data-theme] .nav-tab b,
+html[data-theme] .heading-count {
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .heading-count {
+  color: var(--tf-muted) !important;
+}
+
+/* ---------- Кнопки ---------- */
+
+html[data-theme] .button-outline,
+html[data-theme] .button-quiet {
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .button-outline {
+  background: var(--tf-panel-2) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .button-outline:hover,
+html[data-theme] .button-quiet:hover {
+  background: var(--tf-panel-3) !important;
+  border-color: var(--tf-muted-2) !important;
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .button-primary {
+  background: var(--tf-primary-bg) !important;
+  border-color: var(--tf-primary-bg) !important;
+  color: var(--tf-primary-text) !important;
+}
+
+html[data-theme] .button-primary:hover {
+  background: var(--tf-primary-bg) !important;
+  box-shadow: 0 5px 18px var(--tf-shadow) !important;
+}
+
+html[data-theme] .icon-button {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .icon-button:hover:not(:disabled) {
+  color: var(--tf-text-strong) !important;
+  background: var(--tf-panel-3) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .channel-item .icon-button:hover:not(:disabled),
+html[data-theme] .video-delete:hover,
+html[data-theme] .modal-assignment .icon-button:hover {
+  color: var(--tf-red) !important;
+}
+
+html[data-theme] .nav-tab {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .nav-tab:hover {
+  color: var(--tf-text-strong) !important;
+  background: var(--tf-panel-3) !important;
+}
+
+html[data-theme] .nav-tab.active {
+  background: var(--tf-primary-bg) !important;
+  color: var(--tf-primary-text) !important;
+}
+
+html[data-theme] .nav-tab b {
+  background: var(--tf-accent-soft) !important;
+  color: var(--tf-accent) !important;
+}
+
+html[data-theme] .nav-tab.active b {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: var(--tf-primary-text) !important;
+}
+
+html[data-theme] .text-button {
+  color: var(--tf-accent) !important;
+}
+
+html[data-theme] .text-button:hover {
+  color: var(--tf-accent) !important;
+  opacity: 0.75;
+}
+
+/* ---------- Текст ---------- */
+
+html[data-theme] .page-intro h1,
+html[data-theme] .section-heading h2,
+html[data-theme] .side-panel-heading h3,
+html[data-theme] .channel-manager-heading h3,
+html[data-theme] .chart-heading h3,
+html[data-theme] .modal-heading h2,
+html[data-theme] .subsection-heading > div,
+html[data-theme] .pulse-main strong,
+html[data-theme] .videos-summary strong,
+html[data-theme] .doughnut-center strong,
+html[data-theme] .loading-screen,
+html[data-theme] .setting-label strong,
+html[data-theme] .modal-member-name,
+html[data-theme] .member-management-name,
+html[data-theme] .side-member,
+html[data-theme] .cloud-panel strong,
+html[data-theme] .brand-copy strong,
+html[data-theme] .brand-mark,
+html[data-theme] .total-revenue strong,
+html[data-theme] .modal-empty-state strong,
+html[data-theme] .videos-empty strong {
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .page-intro p,
+html[data-theme] .section-heading p,
+html[data-theme] .eyebrow,
+html[data-theme] .section-label,
+html[data-theme] .modal-kicker,
+html[data-theme] .chart-label,
+html[data-theme] .field-label,
+html[data-theme] .setting-label small,
+html[data-theme] .muted-count,
+html[data-theme] .settings-note,
+html[data-theme] .helper-text,
+html[data-theme] .formula-bar,
+html[data-theme] .formula-equation,
+html[data-theme] .week-navigator-label,
+html[data-theme] .week-navigator-label strong,
+html[data-theme] .sync-status,
+html[data-theme] .planner-footnote,
+html[data-theme] .legend-stage i,
+html[data-theme] .cloud-panel p,
+html[data-theme] .side-tip,
+html[data-theme] .progress-empty,
+html[data-theme] .modal-empty-state span,
+html[data-theme] .videos-empty span,
+html[data-theme] .modal-empty-state,
+html[data-theme] .videos-empty,
+html[data-theme] .setting-input-wrap span,
+html[data-theme] .quantity-control,
+html[data-theme] .stage-legend-row,
+html[data-theme] .pulse-main span,
+html[data-theme] .pulse-meta,
+html[data-theme] .pulse-bar-item small,
+html[data-theme] .videos-summary span,
+html[data-theme] .brand-copy span,
+html[data-theme] .doughnut-center span,
+html[data-theme] .chart-legend,
+html[data-theme] .planner-total span,
+html[data-theme] .planner-total small,
+html[data-theme] .total-revenue span,
+html[data-theme] .eyebrow span:not(.eyebrow-line),
+html[data-theme] .progress-empty,
+html[data-theme] .empty-cell-label {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .stage-legend-row b,
+html[data-theme] .pulse-meta b,
+html[data-theme] .chart-legend b {
+  color: var(--tf-text-strong) !important;
+}
+
+/* ---------- Акценты ---------- */
+
+html[data-theme] .eyebrow-line {
+  background: var(--tf-purple) !important;
+  box-shadow: 0 0 10px var(--tf-purple) !important;
+}
+
+html[data-theme] .legend-dot.purple-dot,
+html[data-theme] .formula-dot.purple-dot {
+  background: var(--tf-purple) !important;
+}
+
+html[data-theme] .legend-dot.blue-dot {
+  background: var(--tf-accent) !important;
+}
+
+html[data-theme] .progress-pct,
+html[data-theme] .cell-total-done,
+html[data-theme] .share-executor,
+html[data-theme] .total-revenue small,
+html[data-theme] .summary-green,
+html[data-theme] .autosave-note {
+  color: var(--tf-green) !important;
+}
+
+html[data-theme] .formula-dot {
+  background: var(--tf-green) !important;
+  box-shadow: 0 0 8px var(--tf-green) !important;
+}
+
+html[data-theme] .formula-bar strong {
+  color: var(--tf-green) !important;
+}
+
+html[data-theme] .share-owner {
+  color: var(--tf-purple) !important;
+}
+
+html[data-theme] .share-sep {
+  color: var(--tf-muted-2) !important;
+}
+
+html[data-theme] .owner-tag {
+  color: var(--tf-purple) !important;
+  background: var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .owner-icon,
+html[data-theme] .side-member svg {
+  color: var(--tf-purple) !important;
+}
+
+html[data-theme] .cloud-icon {
+  color: var(--tf-green) !important;
+  background: var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .side-tip svg {
+  color: var(--tf-purple) !important;
+}
+
+html[data-theme] .stage-icon-voiceover,
+html[data-theme] .stage-tone-voiceover {
+  color: var(--tf-amber) !important;
+}
+
+html[data-theme] .stage-icon-waiting,
+html[data-theme] .stage-tone-waiting,
+html[data-theme] .video-link,
+html[data-theme] .copy-link:hover {
+  color: var(--tf-accent) !important;
+}
+
+html[data-theme] .video-link:hover {
+  color: var(--tf-accent) !important;
+}
+
+html[data-theme] .stage-icon-done,
+html[data-theme] .stage-tone-done {
+  color: var(--tf-green) !important;
+}
+
+html[data-theme] .copy-link {
+  color: var(--tf-muted-2) !important;
+}
+
+html[data-theme] .copy-link:hover {
+  background: var(--tf-panel-3) !important;
+}
+
+html[data-theme] .legend-swatch.purple {
+  background: var(--tf-purple) !important;
+}
+
+html[data-theme] .legend-swatch.slate {
+  background: var(--tf-slate) !important;
+}
+
+html[data-theme] .stack-voiceover {
+  background: var(--tf-amber) !important;
+}
+
+html[data-theme] .stack-waiting {
+  background: var(--tf-accent) !important;
+}
+
+html[data-theme] .stack-done {
+  background: var(--tf-green) !important;
+}
+
+html[data-theme] .stage-btn {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .stage-btn:hover {
+  color: var(--tf-text-strong) !important;
+  background: var(--tf-panel-3) !important;
+}
+
+html[data-theme] .stage-btn.active[data-stage="voiceover"] {
+  color: var(--tf-amber) !important;
+  background: color-mix(in srgb, var(--tf-amber) 14%, transparent) !important;
+  border-color: var(--tf-amber) !important;
+}
+
+html[data-theme] .stage-btn.active[data-stage="waiting"] {
+  color: var(--tf-accent) !important;
+  background: color-mix(in srgb, var(--tf-accent) 14%, transparent) !important;
+  border-color: var(--tf-accent) !important;
+}
+
+html[data-theme] .stage-btn.active[data-stage="done"] {
+  color: var(--tf-green) !important;
+  background: color-mix(in srgb, var(--tf-green) 14%, transparent) !important;
+  border-color: var(--tf-green) !important;
+}
+
+html[data-theme] .badge-voiceover {
+  background: color-mix(in srgb, var(--tf-amber) 9%, var(--tf-panel-2)) !important;
+  border-color: color-mix(in srgb, var(--tf-amber) 38%, transparent) !important;
+}
+
+html[data-theme] .badge-waiting {
+  background: color-mix(in srgb, var(--tf-accent) 9%, var(--tf-panel-2)) !important;
+  border-color: color-mix(in srgb, var(--tf-accent) 38%, transparent) !important;
+}
+
+html[data-theme] .badge-done {
+  background: color-mix(in srgb, var(--tf-green) 11%, var(--tf-panel-2)) !important;
+  border-color: color-mix(in srgb, var(--tf-green) 42%, transparent) !important;
+}
+
+/* ---------- Числовые ячейки дохода ---------- */
+
+html[data-theme] .muted-number {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .strong-number {
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .owner-number {
+  color: var(--tf-purple) !important;
+}
+
+html[data-theme] .executor-number {
+  color: var(--tf-green) !important;
+}
+
+/* ---------- Тосты и статусы парсинга ---------- */
+
+html[data-theme] .toast {
+  box-shadow: 0 15px 40px var(--tf-shadow) !important;
+}
+
+html[data-theme] .toast {
+  color: var(--tf-green) !important;
+  background: color-mix(in srgb, var(--tf-green) 10%, var(--tf-panel)) !important;
+  border-color: color-mix(in srgb, var(--tf-green) 40%, transparent) !important;
+}
+
+html[data-theme] .toast-error {
+  color: var(--tf-red) !important;
+  background: color-mix(in srgb, var(--tf-red) 10%, var(--tf-panel)) !important;
+  border-color: color-mix(in srgb, var(--tf-red) 40%, transparent) !important;
+}
+
+html[data-theme] .toast-icon {
+  color: var(--tf-green) !important;
+  background: color-mix(in srgb, var(--tf-green) 16%, transparent) !important;
+}
+
+html[data-theme] .toast-error .toast-icon {
+  color: var(--tf-red) !important;
+  background: color-mix(in srgb, var(--tf-red) 16%, transparent) !important;
+}
+
+html[data-theme] .parse-loading {
+  color: var(--tf-accent) !important;
+  background: var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .parse-ok {
+  color: var(--tf-green) !important;
+  background: color-mix(in srgb, var(--tf-green) 12%, transparent) !important;
+}
+
+html[data-theme] .parse-partial {
+  color: var(--tf-amber) !important;
+  background: color-mix(in srgb, var(--tf-amber) 12%, transparent) !important;
+}
+
+html[data-theme] .parse-error {
+  color: var(--tf-red) !important;
+  background: color-mix(in srgb, var(--tf-red) 10%, transparent) !important;
+}
+
+html[data-theme] .sync-online svg:first-child {
+  color: var(--tf-green) !important;
+}
+
+html[data-theme] .sync-status svg:first-child {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .sync-refresh {
+  color: var(--tf-muted-2) !important;
+}
+
+html[data-theme] .sync-refresh:hover {
+  color: var(--tf-accent) !important;
+}
+
+/* ---------- Разное ---------- */
+
+html[data-theme] .channel-number,
+html[data-theme] .channel-index {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .side-tip {
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .cloud-panel {
+  background: var(--tf-panel-2) !important;
+}
+
+html[data-theme] .video-title-input {
+  color: var(--tf-text) !important;
+}
+
+html[data-theme] .video-title-input:hover {
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .video-title-input:focus {
+  background: var(--tf-panel) !important;
+  border-color: var(--tf-accent) !important;
+  box-shadow: 0 0 0 2px var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .channel-item input:focus,
+html[data-theme] .channel-add-form input:focus,
+html[data-theme] .member-add-form input:focus,
+html[data-theme] .add-assignment-fields select:focus,
+html[data-theme] .views-input:focus,
+html[data-theme] .setting-input-wrap input:focus,
+html[data-theme] .quantity-control input:focus,
+html[data-theme] .video-field input:focus,
+html[data-theme] .video-field select:focus {
+  border-color: var(--tf-accent) !important;
+  box-shadow: 0 0 0 2px var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .setting-input-wrap:focus-within {
+  border-color: var(--tf-accent) !important;
+}
+
+html[data-theme] .loading-screen span {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .modal-backdrop {
+  background: color-mix(in srgb, var(--tf-bg) 78%, transparent) !important;
+}
+
+html[data-theme] .video-preview {
+  background: var(--tf-panel) !important;
+  border-color: var(--tf-line) !important;
+  box-shadow: 0 30px 90px var(--tf-shadow) !important;
+}
+
+html[data-theme] .preview-title {
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .preview-badge,
+html[data-theme] .preview-channel,
+html[data-theme] .preview-sheet span,
+html[data-theme] .preview-views-label,
+html[data-theme] .preview-badge:not(.preview-badge-youtube) {
+  color: var(--tf-muted) !important;
+}
+
+html[data-theme] .preview-badge:not(.preview-badge-youtube) {
+  background: var(--tf-panel-2) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .preview-channel strong {
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .preview-views,
+html[data-theme] .preview-sheet,
+html[data-theme] .preview-open {
+  background: var(--tf-panel-2) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .preview-views-count,
+html[data-theme] .preview-sheet strong,
+html[data-theme] .preview-open {
+  color: var(--tf-text-strong) !important;
+}
+
+html[data-theme] .preview-open {
+  color: var(--tf-accent) !important;
+  border-color: var(--tf-line) !important;
+}
+
+html[data-theme] .preview-copy {
+  background: var(--tf-primary-bg) !important;
+  color: var(--tf-primary-text) !important;
+}
+
+html[data-theme] .preview-copy:hover {
+  background: var(--tf-primary-bg) !important;
+}
+
+html[data-theme] .preview-footer {
+  border-top-color: var(--tf-line) !important;
+}
+
+html[data-theme] .preview-views-icon {
+  color: var(--tf-green) !important;
+  background: var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .preview-channel-icon {
+  color: var(--tf-accent) !important;
+  background: var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .preview-play {
+  background: color-mix(in srgb, var(--tf-panel-2) 80%, transparent) !important;
+}
+
+html[data-theme] .preview-play:hover {
+  background: var(--tf-panel-3) !important;
+}
+
+/* ---------- Декоративные элементы ---------- */
+
+html[data-theme] .brand-mark {
+  background: var(--tf-accent-soft) !important;
+  border-color: color-mix(in srgb, var(--tf-purple) 45%, transparent) !important;
+  box-shadow: 0 0 22px var(--tf-accent-soft) !important;
+}
+
+html[data-theme] .brand-mark span {
+  color: var(--tf-purple) !important;
+}
+
+html[data-theme] .brand-mark i {
+  background: var(--tf-accent) !important;
+  box-shadow: 0 0 8px var(--tf-accent) !important;
+}
+
+html[data-theme] .pulse-bar-track span {
+  background: linear-gradient(to top, var(--tf-accent-soft), var(--tf-accent)) !important;
+}
+
+html[data-theme] .eyebrow-line {
+  opacity: 0.9;
+}
+
+html[data-theme] .app-shell-glow::before {
+  background:
+    radial-gradient(circle at 83% 4%, var(--tf-accent-soft), transparent 26rem),
+    radial-gradient(circle at 14% 28%, var(--tf-accent-soft), transparent 24rem) !important;
+}
+
+html[data-theme] .loading-screen {
+  background: transparent !important;
+}
+
+html[data-theme] .side-tip {
+  background: var(--tf-panel-2) !important;
+}
+
+/* ---------- Страница тем ---------- */
+
+.themes-page {
+  padding-top: 44px;
+}
+
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.theme-card {
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: var(--tf-panel);
+  border: 1px solid var(--tf-line);
+  border-radius: 11px;
+  transition: 160ms ease;
+}
+
+.theme-card:hover {
+  border-color: var(--tf-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px var(--tf-shadow);
+}
+
+.theme-card.active {
+  border-color: var(--tf-accent);
+  box-shadow: 0 0 0 1px var(--tf-accent), 0 10px 30px var(--tf-shadow);
+}
+
+.theme-preview {
+  height: 122px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-bottom: 1px solid var(--tf-line);
+}
+
+.theme-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-preview-bar {
+  height: 7px;
+  border-radius: 3px;
+  flex: 1;
+}
+
+.theme-preview-bar.short {
+  flex: 0 0 42%;
+}
+
+.theme-preview-chip {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.theme-preview-text {
+  padding: 2px 8px;
+  border-radius: 9px;
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.theme-preview-card {
+  flex: 1;
+  border-radius: 6px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.theme-preview-line {
+  height: 9px;
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.theme-preview-title-text {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.theme-preview-users {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+}
+
+.theme-preview-avatar {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.theme-meta {
+  padding: 13px 15px 15px;
+}
+
+.theme-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.theme-name {
+  color: var(--tf-text-strong);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.theme-badge {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--tf-accent-soft);
+  color: var(--tf-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.theme-active-badge {
+  background: color-mix(in srgb, var(--tf-green) 16%, transparent);
+  color: var(--tf-green);
+}
+
+.theme-description {
+  margin: 7px 0 0;
+  color: var(--tf-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.themes-note {
+  margin-top: 16px;
+  padding: 13px 15px;
+  border: 1px dashed var(--tf-line);
+  border-radius: 9px;
+  color: var(--tf-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d1117" />
+    <title>Weekflow — планировщик видео</title>
+  </head>
+  <body>
+    <script>
+      // Применяем сохранённую тему до первого рендера, чтобы не было вспышки.
+      (function () {
+        try {
+          var theme = localStorage.getItem("weekflow-theme");
+          var known = ["light", "warm", "arctic", "midnight", "graphite"];
+          if (known.indexOf(theme) === -1) theme = "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var colors = { light: "#f6f8fa", warm: "#f7f2ea", arctic: "#eef5f9", midnight: "#0d1117", graphite: "#14161a" };
+          document.body.style.backgroundColor = colors[theme];
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
